@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindIt - Barang Hilang dan Temuan</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #1d4ed8;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #1d4ed8;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input, select, textarea, button {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+textarea {
+    grid-column: span 2;
+    resize: vertical;
+}
+
+button {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+form button {
+    grid-column: span 2;
+}
+
+.tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.tools input, .tools select {
+    flex: 1;
+    min-width: 180px;
+    background: white;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.item {
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.item h3 {
+    margin-bottom: 10px;
+}
+
+.item p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.status {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.return-btn {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.delete-btn {
+    margin-top: 8px;
+    width: 100%;
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.empty {
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form textarea,
+    form button {
+        grid-column: span 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FindIt</h1>
+    <p>Sistem Informasi Barang Hilang dan Temuan</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Tambah Laporan Barang</h2>
+
+        <form id="formBarang">
+            <input type="text" id="nama"
+                placeholder="Nama barang" required>
+
+            <select id="kategori" required>
+                <option value="">Pilih kategori</option>
+                <option>Elektronik</option>
+                <option>Dokumen</option>
+                <option>Aksesoris</option>
+                <option>Pakaian</option>
+                <option>Lainnya</option>
+            </select>
+
+            <input type="text" id="lokasi"
+                placeholder="Lokasi barang" required>
+
+            <select id="jenis" required>
+                <option value="">Jenis laporan</option>
+                <option value="Hilang">Barang Hilang</option>
+                <option value="Temuan">Barang Temuan</option>
+            </select>
+
+            <textarea id="deskripsi"
+                placeholder="Deskripsi barang..."
+                rows="3"></textarea>
+
+            <button type="submit">Tambah Barang</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Daftar Barang</h2>
+
+        <div class="tools">
+            <input type="text" id="cari"
+                placeholder="Cari nama barang...">
+
+            <select id="filter">
+                <option value="Semua">Semua laporan</option>
+                <option value="Hilang">Barang Hilang</option>
+                <option value="Temuan">Barang Temuan</option>
+                <option value="Dikembalikan">
+                    Sudah Dikembalikan
+                </option>
+            </select>
+        </div>
+
+        <div id="daftar" class="list"></div>
+    </div>
+
+    <div class="card">
+        <h2>Penerapan Matematika Diskrit</h2>
+        <p>
+            <b>Relasi:</b> Data barang dihubungkan dengan
+            kategori, lokasi, jenis laporan, dan status.
+        </p>
+        <br>
+        <p>
+            <b>Fungsi:</b> Setiap ID barang dipetakan ke
+            satu data barang yang sesuai.
+        </p>
+        <br>
+        <p>
+            <b>Himpunan:</b> Data barang dikelompokkan
+            menjadi barang hilang dan barang temuan.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    FindIt &copy; 2026 | Project Matematika Diskrit
+</footer>
+
+<script>
+let barang = JSON.parse(
+    localStorage.getItem("dataBarang")
+) || [
+    {
+        id: 1,
+        nama: "Dompet",
+        kategori: "Aksesoris",
+        lokasi: "Kantin",
+        jenis: "Hilang",
+        deskripsi: "Dompet berwarna hitam",
+        status: "Belum ditemukan"
+    },
+    {
+        id: 2,
+        nama: "Flashdisk",
+        kategori: "Elektronik",
+        lokasi: "Perpustakaan",
+        jenis: "Temuan",
+        deskripsi: "Flashdisk berwarna merah",
+        status: "Belum dikembalikan"
+    }
+];
+
+const form = document.getElementById("formBarang");
+const daftar = document.getElementById("daftar");
+const cari = document.getElementById("cari");
+const filter = document.getElementById("filter");
+
+function simpan() {
+    localStorage.setItem(
+        "dataBarang",
+        JSON.stringify(barang)
+    );
+}
+
+function tampilkan() {
+    let keyword = cari.value.toLowerCase();
+    let pilihan = filter.value;
+
+    let hasil = barang.filter(b => {
+        let cocokNama = b.nama.toLowerCase()
+            .includes(keyword);
+
+        let cocokFilter =
+            pilihan === "Semua" ||
+            b.jenis === pilihan ||
+            b.status === pilihan;
+
+        return cocokNama && cocokFilter;
+    });
+
+    daftar.innerHTML = "";
+
+    if (hasil.length === 0) {
+        daftar.innerHTML =
+            '<p class="empty">Barang tidak ditemukan.</p>';
+        return;
+    }
+
+    hasil.forEach(b => {
+        let card = document.createElement("div");
+        card.className = "item";
+
+        let badgeClass = b.status === "Dikembalikan"
+            ? "badge status"
+            : "badge";
+
+        card.innerHTML = `
+            <h3></h3>
+            <span class="${badgeClass}"></span>
+            <p><b>Kategori:</b> ${aman(b.kategori)}</p>
+            <p><b>Lokasi:</b> ${aman(b.lokasi)}</p>
+            <p><b>Deskripsi:</b> ${aman(b.deskripsi || "-")}</p>
+            <p><b>Status:</b> ${aman(b.status)}</p>
+            <button class="return-btn">
+                ${b.status === "Dikembalikan"
+                    ? "Barang Sudah Dikembalikan"
+                    : "Tandai Dikembalikan"}
+            </button>
+            <button class="delete-btn">Hapus Data</button>
+        `;
+
+        card.querySelector("h3").textContent = b.nama;
+        card.querySelector(".badge").textContent = b.jenis;
+
+        let tombolKembali = card.querySelector(".return-btn");
+        let tombolHapus = card.querySelector(".delete-btn");
+
+        tombolKembali.disabled = b.status === "Dikembalikan";
+
+        tombolKembali.onclick = () => {
+            b.status = "Dikembalikan";
+            simpan();
+            tampilkan();
+        };
+
+        tombolHapus.onclick = () => {
+            barang = barang.filter(x => x.id !== b.id);
+            simpan();
+            tampilkan();
+        };
+
+        daftar.appendChild(card);
+    });
+}
+
+// Mencegah input teks dimasukkan sebagai HTML
+function aman(teks) {
+    return String(teks).replace(/[&<>"']/g, karakter => {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[karakter];
+    });
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let dataBaru = {
+        id: Date.now(),
+        nama: document.getElementById("nama").value,
+        kategori: document.getElementById("kategori").value,
+        lokasi: document.getElementById("lokasi").value,
+        jenis: document.getElementById("jenis").value,
+        deskripsi: document.getElementById("deskripsi").value,
+        status: "Belum ditemukan"
+    };
+
+    if (dataBaru.jenis === "Temuan") {
+        dataBaru.status = "Belum dikembalikan";
+    }
+
+    barang.unshift(dataBaru);
+
+    simpan();
+    tampilkan();
+    form.reset();
+});
+
+cari.addEventListener("input", tampilkan);
+filter.addEventListener("change", tampilkan);
+
+tampilkan();
+</script>
+
+</body>
+</html>
